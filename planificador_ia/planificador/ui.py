@@ -9,6 +9,7 @@ import streamlit as st
 
 from . import analisis as an
 from . import db
+from . import ia
 from .config import (CATEGORIAS, COLOR_AHORRO, COLOR_AMBAR, COLOR_ANIL, COLOR_GASTO, COLOR_HUESO,
                      COLOR_INGRESO, DIAS_SEMANA, MEDIO_DEFECTO, MEDIOS)
 
@@ -231,6 +232,10 @@ class Contexto:
     @property
     def api_key(self):
         return st.session_state.get("api_key", "")
+
+    @property
+    def ia_activa(self):
+        return ia.ia_activa(self.api_key)
 
     @property
     def modelo(self):

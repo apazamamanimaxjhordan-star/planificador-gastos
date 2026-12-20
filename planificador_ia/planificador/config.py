@@ -4,7 +4,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 DB_PATH = RAIZ / "finanzas.db"
 TODO = "Todo el historial"
-MODELO_GEMINI = "gemini-2.5-flash"
+MODELO_CLAUDE = "claude-sonnet-4-6"
 
 CAT_GASTO = ["Alimentación", "Transporte", "Vivienda", "Servicios", "Salud", "Educación",
              "Entretenimiento", "Ropa", "Otros"]

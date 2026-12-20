@@ -37,8 +37,8 @@ def _registro_rapido(ctx):
         st.session_state["rapido_ver"] = st.session_state.get("rapido_ver", 0) + 1
         if no_leidas:
             ui.flash(f"{no_leidas} línea(s) sin monto se ignoraron.", "")
-    if c2.button("Interpretar con IA", icon=":material/psychology:", disabled=not (texto.strip() and ctx.api_key),
-                 help=None if ctx.api_key else "Agrega tu API Key de Gemini en Ajustes"):
+    if c2.button("Interpretar con IA", icon=":material/psychology:", disabled=not (texto.strip() and ctx.ia_activa),
+                 help=None if ctx.ia_activa else "Configura Claude en .env o en Ajustes"):
         try:
             with st.spinner("Interpretando…"):
                 datos = ia.interpretar_movimientos(ctx.api_key, texto, ctx.hoy, CATEGORIAS, ctx.modelo)

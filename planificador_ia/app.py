@@ -111,7 +111,7 @@ with st.sidebar:
     pais = PAISES.get(config["pais"], PAISES["OT"])
     lugar = f"{config['ciudad']}, {pais['nombre']}" if config["ciudad"] else pais["nombre"]
     st.caption(f":material/location_on: {lugar}, {st.session_state['moneda']}  \n"
-               f":material/smart_toy: IA {'activa' if st.session_state.get('api_key') else 'sin configurar'}")
+               f":material/smart_toy: IA {'activa' if ctx.ia_activa else 'sin configurar'}")
     if cuenta.usuario():
         st.html(f"<span style='color:#5E6B7D;font-size:.85rem'>Sesión de {ui.esc(cuenta.usuario()['email'])}</span>")
         if st.button("Cerrar sesión", icon=":material/logout:", type="tertiary"):

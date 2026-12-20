@@ -3,9 +3,10 @@ import json
 import streamlit as st
 
 from .. import db
+from .. import ia
 from .. import precios
 from .. import ui
-from ..config import DB_PATH, MODELO_GEMINI, PAISES
+from ..config import DB_PATH, MODELO_CLAUDE, PAISES
 
 
 @st.dialog("Borrar todos los datos")
@@ -87,20 +88,32 @@ def render(ctx):
                     icon=":material/info:")
 
     with ui.hoja(der):
-        ui.titulo_tarjeta("Inteligencia artificial (opcional)")
-        st.caption("Gemini habilita el chat, los informes, la lista sugerida y la búsqueda de precios en internet. "
-                   "La clave es gratuita en Google AI Studio.")
-        clave = st.text_input("API Key de Gemini", type="password", value=ctx.api_key)
+        ui.titulo_tarjeta("Inteligencia artificial (Claude)")
+        st.caption("Claude habilita el chat, los informes, la lista sugerida, la lectura de movimientos y la búsqueda "
+                   "de precios en internet.")
+        if ia.clave_entorno():
+            st.success(f"Clave de entorno activa (pasarela: `{ia.base_url()}` · límite: {ia.tiempo_limite_ms() // 1000} s).",
+                       icon=":material/check_circle:")
+        elif ia.modo_simulado():
+            st.info("Modo simulado activo (`RAIZ_MOCK_AI=true`). Pega una clave abajo si deseas probar Claude.",
+                    icon=":material/info:")
+        clave = st.text_input(
+            "API Key de Claude (opcional)" if ia.clave_entorno() else "API Key de Claude",
+            type="password",
+            value=ctx.api_key,
+            placeholder="Usando clave configurada en .env / secrets" if ia.clave_entorno() else "sk-ant-...",
+        )
         recordar = st.checkbox("Recordar en mi cuenta" if db.en_nube() else "Recordar en este equipo", value=bool(a["api_key"]),
                                help="Se guarda sin cifrar en tu base de datos (solo tu cuenta puede leerla). "
                                     "Si no la recuerdas, deberás pegarla en cada sesión.")
-        modelo = st.text_input("Modelo", value=a["modelo"], placeholder=MODELO_GEMINI)
+        modelo_guardado = "" if (a["modelo"] or "").lower().startswith("gemini") else a["modelo"]
+        modelo = st.text_input("Modelo", value=modelo_guardado, placeholder=MODELO_CLAUDE)
         if st.button("Guardar IA", type="primary", icon=":material/save:"):
             st.session_state["api_key"] = clave.strip()
             db.guardar_ajustes(api_key=clave.strip() if recordar else "", modelo=modelo.strip())
             ui.flash("Ajustes de IA guardados.")
             st.rerun()
-        st.caption("Con IA, a Google solo se envía un resumen de tus totales y lo que preguntes; nunca la base de datos.")
+        st.caption("Con IA, solo se envía un resumen de tus totales y lo que preguntes; nunca la base de datos.")
 
     izq2, der2 = st.columns(2)
     with ui.hoja(izq2):

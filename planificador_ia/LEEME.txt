@@ -51,20 +51,20 @@ Inteligencia
     Perú: Plaza Vea, Wong, Metro, Makro    Colombia: Olímpica, Carulla
     Argentina: Carrefour, Disco, Vea, Jumbo    México: Chedraui
   Te dice el total por tienda, la canasta más barata, si te alcanza el presupuesto y qué cambiar.
-  Guarda un historial de precios. Con Gemini: búsqueda en internet para tu ciudad y lista sugerida.
+  Guarda un historial de precios. Con Claude: búsqueda en internet para tu ciudad y lista sugerida.
 - Mercados de Juliaca: mapa con mercados (Manco Capac, Tupac Amaru, Santa Barbara, San Jose,
   Cerro Colorado...) y Plaza Vea del Real Plaza. Elige puntos, mira la ruta mas corta, los precios
   del dia del boletin SISAP Puno (mayorista y minorista por kilo) y compara tu lista con Plaza Vea online.
 - Asistente IA: diagnóstico sin internet, chat con IA que conoce tus números e informes.
 
 Cuenta
-- Ajustes: ubicación y moneda, API Key de Gemini, automatizaciones, copia de seguridad y borrado.
+- Ajustes: ubicación y moneda, API Key de Claude, automatizaciones, copia de seguridad y borrado.
 
 IA GENERATIVA (OPCIONAL)
 ------------------------
-Consigue una API Key gratuita en Google AI Studio y pégala en Ajustes. A Google solo se envía un
-resumen de tus totales y lo que preguntes. Al comparar precios, a las tiendas solo les llega el
-nombre del producto.
+Configura ANTHROPIC_API_KEY (y opcionalmente RAIZ_ANTHROPIC_BASE_URL y RAIZ_TIEMPO_LIMITE_MS)
+en el archivo local .env, o pega tu clave de Claude en Ajustes. Solo se envía un resumen de tus
+totales y lo que preguntes. Al comparar precios, a las tiendas solo les llega el nombre del producto.
 
 Tus datos se guardan en el archivo "finanzas.db", dentro de esta misma carpeta.
 

@@ -13,7 +13,7 @@ PREGUNTAS = [
 
 
 def _sin_clave(ctx):
-    st.info("Esta función usa Gemini. Pega tu API Key gratuita de Google AI Studio en **Ajustes**.",
+    st.info("Esta función usa Claude (Anthropic). Configura `ANTHROPIC_API_KEY` en `.env` o pega tu API Key en **Ajustes**.",
             icon=":material/key:")
     ui.enlace(ctx, "ajustes", label="Ir a Ajustes", icon=":material/settings:")
 
@@ -48,7 +48,7 @@ def _diagnostico(ctx, proy):
 
 
 def _chat(ctx, contexto):
-    if not ctx.api_key:
+    if not ctx.ia_activa:
         _sin_clave(ctx)
         return
     historial = st.session_state.setdefault("chat", [])
@@ -81,11 +81,11 @@ def _chat(ctx, contexto):
 
 
 def _informe(ctx, contexto):
-    if not ctx.api_key:
+    if not ctx.ia_activa:
         _sin_clave(ctx)
         return
     clave = f"informe_{ctx.periodo}"
-    if st.button("Generar informe con Gemini", type="primary", icon=":material/auto_awesome:", disabled=ctx.d.empty):
+    if st.button("Generar informe con Claude", type="primary", icon=":material/auto_awesome:", disabled=ctx.d.empty):
         try:
             with st.spinner("Analizando tus finanzas…"):
                 st.session_state[clave] = ia.informe(ctx.api_key, contexto, ctx.modelo)

@@ -89,8 +89,8 @@ def _seccion_lista(ctx, pais, presupuesto):
                 db.guardar_lista([(p, max(1, math.ceil(base * personas))) for p, base in CANASTA_BASICA])
                 _refrescar_lista()
                 st.rerun()
-            if b2.button("Sugerir con IA", icon=":material/psychology:", width="stretch", disabled=not ctx.api_key,
-                         help=None if ctx.api_key else "Agrega tu API Key de Gemini en Ajustes"):
+            if b2.button("Sugerir con IA", icon=":material/psychology:", width="stretch", disabled=not ctx.ia_activa,
+                         help=None if ctx.ia_activa else "Configura Claude en .env o en Ajustes"):
                 try:
                     with st.spinner("Pensando una lista para tu presupuesto…"):
                         sugerida = ia.sugerir_lista(ctx.api_key, personas, ui.fmt(presupuesto), preferencias,
@@ -303,8 +303,8 @@ def render(ctx):
                              width="stretch", disabled=not (lista and tiendas),
                              help=None if tiendas else f"No hay tiendas directas para {info['nombre']}")
         web = b2.button("Buscar en internet con IA", icon=":material/travel_explore:", width="stretch",
-                        disabled=not (lista and ctx.api_key),
-                        help="Usa Gemini con búsqueda de Google para tu ciudad" if ctx.api_key else "Agrega tu API Key de Gemini en Ajustes")
+                        disabled=not (lista and ctx.ia_activa),
+                        help="Usa Claude con búsqueda web para tu ciudad" if ctx.ia_activa else "Configura Claude en .env o en Ajustes")
 
         if comparar:
             with st.spinner(f"Consultando {len(lista)} productos en {len(tiendas)} tiendas…"):

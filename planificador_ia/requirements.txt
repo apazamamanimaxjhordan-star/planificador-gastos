@@ -5,5 +5,4 @@ pydeck
 requests
 pdfplumber
 supabase>=2.10
-google-genai
 openpyxl
