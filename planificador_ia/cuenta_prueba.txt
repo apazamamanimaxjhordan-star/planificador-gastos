@@ -1,0 +1,18 @@
+Cuenta de prueba de la app (solo para pruebas)
+correo=prueba@planificador.test
+clave=Prueba-DXYbkN6fNWRZFp9P
+
+
+CUENTAS DEMO (creadas el 19/12/2026, con datos propios)
+
+Estudiante universitaria en Juliaca
+  Correo:      estudiante@planificador.test
+  Contraseña:  Demo-tQO_VmrLGeCv
+
+Familia con negocio en el mercado
+  Correo:      familia@planificador.test
+  Contraseña:  Demo-UxZU8RQib2BM
+
+Trabajador independiente (taxista)
+  Correo:      independiente@planificador.test
+  Contraseña:  Demo-X-voRqwy-jkQ

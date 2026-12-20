@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="40" viewBox="0 0 236 40">
+  <g transform="translate(2 4)"><g>
+    <rect x="0" y="0" width="32" height="6" fill="#B4235A"/>
+    <rect x="0" y="7" width="32" height="2" fill="#C99A1E"/>
+    <rect x="0" y="10" width="32" height="12" fill="#22306B"/>
+    <path d="M16 11.5 L22 16 L16 20.5 L10 16 Z M4 16 L7 13.5 L10 16 L7 18.5 Z M22 16 L25 13.5 L28 16 L25 18.5 Z" fill="#EDEFF2"/>
+    <rect x="0" y="23" width="32" height="2" fill="#C99A1E"/>
+    <rect x="0" y="26" width="32" height="6" fill="#3F7A4F"/>
+  </g></g>
+  <text x="46" y="28" font-family="Archivo, 'Arial Black', Arial, sans-serif" font-weight="800" font-size="22"
+        letter-spacing="-0.3" fill="#1B2033">Planificador</text>
+</svg>

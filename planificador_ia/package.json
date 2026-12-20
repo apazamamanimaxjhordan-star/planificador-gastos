@@ -1,0 +1,10 @@
+﻿{
+  "name": "planificador-gastos",
+  "private": true,
+  "description": "Atajos para la app de Python (Streamlit). npm solo lanza los comandos; no instala nada de Node.",
+  "scripts": {
+    "dev": ".\\iniciar.bat",
+    "start": ".\\iniciar.bat",
+    "test": ".venv\\Scripts\\python.exe -m pytest tests"
+  }
+}

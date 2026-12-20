@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos: tu dinero, ordenado mes a mes</title>
+<meta name="description" content="Registra tus gastos, ponles un límite y compara tu lista con los precios del día en los mercados de Juliaca. Gratis, desde el celular o la computadora.">
+<link rel="icon" href="img/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cal: #F4F7F8;
+    --cal-2: #E3ECEE;
+    --anil: #182448;
+    --anil-hondo: #0E6C74;
+    --fucsia: #D64550;
+    --totora: #00896C;
+    --ichu: #D7A25A;
+    --lago: #0E6C74;
+    --tinta: #182448;
+    --gris: #5E6B7D;
+    --linea: #D3DEE2;
+    --suave: cubic-bezier(.2, .75, .15, 1);
+    --ancho: 1160px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cal); color: var(--tinta);
+    font-family: Poppins, "Arial", sans-serif; font-size: 17px; line-height: 1.6;
+    font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  section { scroll-margin-top: 66px; }
+  .wrap { max-width: var(--ancho); margin: 0 auto; padding: 0 32px; }
+  :focus-visible { outline: 3px solid var(--totora); outline-offset: 3px; border-radius: 2px; }
+
+  h1, h2, h3 { letter-spacing: -.025em; line-height: 1.02; color: var(--anil); }
+  h1 { font-weight: 800; font-size: clamp(44px, 6.4vw, 92px); }
+  h2 { font-weight: 750; font-size: clamp(32px, 4vw, 52px); max-width: 16ch; }
+  h3 { font-weight: 700; font-size: 21px; letter-spacing: -.01em; line-height: 1.2; }
+  .lead { font-size: 19px; color: var(--gris); max-width: 32em; }
+
+  /* El tejido: la firma del sitio */
+  .tejido { display: grid; gap: 3px; }
+  .tejido i { display: block; transform-origin: left; transform: scaleX(0); animation: tejer 1s var(--suave) forwards; }
+  .tejido i { height: 6px; border-radius: 99px; background: linear-gradient(90deg, #182448, #0E6C74 55%, #00A884); }
+  .tejido i:nth-child(n+2) { display: none; }
+  @keyframes tejer { to { transform: scaleX(1); } }
+  @keyframes subir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes correr { to { transform: translateX(-50%); } }
+
+  /* Navegación */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(237, 239, 242, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+  nav img { height: 30px; width: auto; display: block; }
+  nav ul { list-style: none; display: flex; gap: 28px; align-items: center; }
+  nav ul a { text-decoration: none; font-size: 15px; color: var(--gris); }
+  nav ul a:hover { color: var(--anil); }
+
+  .btn { display: inline-block; padding: 13px 24px; border-radius: 6px; font-size: 16px; font-weight: 650; text-decoration: none; border: 2px solid var(--anil); color: var(--anil); transition: background .2s, color .2s; }
+  .btn:hover { background: var(--cal-2); }
+  .btn.lleno { background: var(--anil); color: var(--cal); }
+  .btn.lleno:hover { background: var(--anil-hondo); }
+  nav .btn { padding: 8px 16px; font-size: 14.5px; }
+
+  /* Portada */
+  .portada { padding: 28px 0 96px; }
+  .portada .tejido { margin-bottom: 64px; }
+  .portada .rejilla { display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: center; }
+  .portada .rejilla > * { min-width: 0; }
+  .portada h1 { animation: subir .9s var(--suave) .35s both; }
+  .portada .lead { margin: 26px 0 34px; animation: subir .9s var(--suave) .5s both; }
+  .acciones { display: flex; gap: 12px; flex-wrap: wrap; animation: subir .9s var(--suave) .6s both; }
+
+  /* Panel del mes: un ejemplo con datos */
+  .mes { background: #fff; border: 1px solid var(--linea); border-radius: 8px; padding: 28px 28px 22px; animation: subir .9s var(--suave) .7s both; }
+  .mes .titulo { font-weight: 650; color: var(--gris); font-size: 15px; }
+  .mes .cifra { font-weight: 800; font-size: 52px; color: var(--anil); line-height: 1.05; margin: 4px 0 2px; }
+  .mes .nota { font-size: 14.5px; color: var(--gris); margin-bottom: 22px; }
+  .rubro { margin-top: 14px; }
+  .rubro div:first-child { display: flex; justify-content: space-between; font-size: 14.5px; }
+  .rubro small { color: var(--gris); font-size: 13.5px; }
+  .rubro small.pasado { color: var(--fucsia); font-weight: 650; }
+  .pista { height: 8px; background: var(--cal-2); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+  .pista i { display: block; height: 100%; transform-origin: left; transform: scaleX(0); animation: tejer 1.1s var(--suave) forwards;
+    background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgba(255,255,255,.28) 6px 8px); }
+  .rubro:nth-of-type(2) .pista i { animation-delay: .95s; }
+  .rubro:nth-of-type(3) .pista i { animation-delay: 1.05s; }
+  .rubro:nth-of-type(4) .pista i { animation-delay: 1.15s; }
+  .rubro:nth-of-type(5) .pista i { animation-delay: 1.25s; }
+  .mes footer { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--linea); font-size: 13.5px; color: var(--gris); }
+
+  /* Juliaca */
+  .juliaca { background: var(--anil-hondo); color: #E9ECF4; padding: 88px 0 0; overflow: hidden; }
+  .juliaca h2 { color: #fff; }
+  .juliaca .rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .juliaca .rejilla > * { min-width: 0; }
+  .juliaca p { color: #B9C0DC; margin-top: 20px; max-width: 30em; }
+  .ruta { list-style: none; counter-reset: parada; border-top: 1px solid #3A4791; }
+  .ruta li { counter-increment: parada; display: grid; grid-template-columns: 40px 1fr auto; gap: 8px; padding: 14px 0; border-bottom: 1px solid #3A4791; align-items: baseline; }
+  .ruta li::before { content: counter(parada); font-weight: 750; color: var(--ichu); }
+  .ruta small { color: #8E97BF; font-size: 14px; }
+  .ruta-pie { font-size: 14px; color: #8E97BF; margin-top: 14px; }
+  .tablero { margin-top: 72px; border-top: 1px solid #3A4791; padding: 18px 0 22px; }
+  .tablero .titulo { font-size: 14px; color: #8E97BF; margin-bottom: 12px; }
+  .tablero .titulo b { color: #fff; font-weight: 650; }
+  .marco { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .cinta { display: flex; width: max-content; animation: correr 46s linear infinite; }
+  .marco:hover .cinta { animation-play-state: paused; }
+  .cinta ul { display: flex; list-style: none; }
+  .cinta li { display: flex; gap: 10px; align-items: baseline; padding: 0 30px; border-right: 1px solid #3A4791; white-space: nowrap; }
+  .cinta li span { color: #D5DAEC; }
+  .cinta li b { color: var(--ichu); font-weight: 700; font-size: 19px; }
+
+  /* Secciones claras */
+  section.clara { padding: 104px 0; }
+  .cabecera { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; margin-bottom: 52px; }
+  .cabecera > * { min-width: 0; }
+  .cabecera p { color: var(--gris); }
+
+  .funciones { list-style: none; border-top: 2px solid var(--anil); }
+  .funciones li { display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px; padding: 26px 0; border-bottom: 1px solid var(--linea); }
+  .funciones p { color: var(--gris); }
+
+  .regla { background: #fff; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  .barra { display: flex; gap: 4px; height: 56px; margin-bottom: 24px; }
+  .barra i { display: block; transform-origin: left; transform: scaleX(0); }
+  .barra.visible i { animation: tejer 1s var(--suave) forwards; }
+  .barra.visible i:nth-child(2) { animation-delay: .15s; }
+  .barra.visible i:nth-child(3) { animation-delay: .3s; }
+  .barra i { background-image: repeating-linear-gradient(135deg, transparent 0 9px, rgba(255,255,255,.18) 9px 12px); }
+  .barra i:nth-child(1) { flex: 50; background-color: var(--anil); }
+  .barra i:nth-child(2) { flex: 30; background-color: var(--fucsia); }
+  .barra i:nth-child(3) { flex: 20; background-color: var(--lago); }
+  .leyenda { display: grid; grid-template-columns: 50fr 30fr 20fr; gap: 4px; }
+  .leyenda b { display: block; font-weight: 800; font-size: 46px; line-height: 1; margin-bottom: 8px; }
+  .leyenda div:nth-child(1) b { color: var(--anil); }
+  .leyenda div:nth-child(2) b { color: var(--fucsia); }
+  .leyenda div:nth-child(3) b { color: var(--lago); }
+  .leyenda strong { display: block; font-weight: 650; }
+  .leyenda span { display: block; color: var(--gris); font-size: 15px; max-width: 22em; padding-right: 12px; }
+
+  .pasos { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); counter-reset: paso; border-top: 2px solid var(--anil); }
+  .pasos li { counter-increment: paso; padding: 28px 28px 0 0; }
+  .pasos li + li { padding-left: 28px; border-left: 1px solid var(--linea); }
+  .pasos li::before { content: counter(paso); display: block; font-weight: 800; font-size: 40px; color: var(--lago); line-height: 1; margin-bottom: 14px; }
+  .pasos p { color: var(--gris); font-size: 16px; margin-top: 8px; }
+  .aparte { margin-top: 40px; color: var(--gris); font-size: 15.5px; max-width: 46em; }
+  code { font-family: inherit; font-weight: 650; color: var(--anil); background: var(--cal-2); padding: 1px 7px; border-radius: 4px; }
+
+  .datos { list-style: none; border-top: 1px solid var(--linea); }
+  .datos li { padding: 20px 0; border-bottom: 1px solid var(--linea); }
+  .datos strong { display: block; font-weight: 650; }
+  .datos span { color: var(--gris); font-size: 16px; }
+  .privacidad .rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+
+  .cierre { padding: 40px 0 112px; }
+  .cierre .tejido { margin-bottom: 56px; }
+  .cierre h2 { max-width: 14ch; margin-bottom: 30px; }
+  body > footer { border-top: 1px solid var(--linea); padding: 26px 0 36px; font-size: 14.5px; color: var(--gris); }
+  body > footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .portada .rejilla, .juliaca .rejilla, .cabecera, .privacidad .rejilla { grid-template-columns: 1fr; gap: 44px; }
+    .funciones li { grid-template-columns: 1fr; gap: 6px; }
+    .pasos { grid-template-columns: 1fr; }
+    .pasos li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--linea); }
+    .leyenda { grid-template-columns: 1fr; gap: 18px; }
+    nav ul li:not(:last-child) { display: none; }
+    section.clara { padding: 80px 0; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 20px; }
+    .mes { padding: 22px 20px 18px; }
+    .mes .cifra { font-size: 44px; }
+  }
+  /* Con "reducir movimiento": nada se desplaza, todo aparece con un fundido */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .tejido i, .pista i, .barra i { transform: none; animation: aparecer .8s ease both !important; }
+    .portada h1, .portada .lead, .acciones, .mes { animation: aparecer .8s ease both; }
+    .cinta { animation: none; flex-wrap: wrap; width: auto; }
+    .cinta ul[aria-hidden] { display: none; }
+    .cinta ul { flex-wrap: wrap; row-gap: 10px; }
+    .marco { mask-image: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" aria-label="Gastos, inicio"><img src="img/logo.png" alt="Gastos" width="120" height="30"></a>
+    <ul>
+      <li><a href="#juliaca">Mercados de Juliaca</a></li>
+      <li><a href="#funciones">Qué hace</a></li>
+      <li><a href="#empezar">Cómo empezar</a></li>
+      <li><a class="btn lleno" data-app href="#empezar">Entrar</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="portada">
+  <div class="wrap">
+    <div class="tejido" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="rejilla">
+      <div>
+        <h1>Tu dinero,<br>ordenado<br>mes a mes.</h1>
+        <p class="lead">Anota lo que gastas, ponle un límite a cada cosa y compara tu lista con los precios del día en los mercados de Juliaca antes de salir a comprar.</p>
+        <div class="acciones">
+          <a class="btn lleno" data-app href="#empezar">Crear mi cuenta gratis</a>
+          <a class="btn" href="#funciones">Ver qué hace</a>
+        </div>
+      </div>
+      <figure class="mes" aria-label="Ejemplo del resumen de un mes">
+        <div class="titulo">Diciembre, día 15 de 31</div>
+        <div class="cifra">S/ 11.24</div>
+        <div class="nota">puedes gastar por día durante los 17 días que quedan</div>
+        <div class="rubro"><div><span>Alimentación</span><small class="pasado">te pasaste S/ 92</small></div><div class="pista"><i style="background-color:var(--fucsia)"></i></div></div>
+        <div class="rubro"><div><span>Transporte</span><small>quedan S/ 20</small></div><div class="pista"><i style="background-color:var(--ichu);width:90%"></i></div></div>
+        <div class="rubro"><div><span>Servicios</span><small>quedan S/ 11</small></div><div class="pista"><i style="background-color:var(--ichu);width:89%"></i></div></div>
+        <div class="rubro"><div><span>Salud</span><small>quedan S/ 20</small></div><div class="pista"><i style="background-color:var(--totora);width:80%"></i></div></div>
+        <div class="rubro"><div><span>Ahorro para el viaje</span><small>S/ 450 de S/ 1,800</small></div><div class="pista"><i style="background-color:var(--lago);width:25%"></i></div></div>
+        <footer>Datos de una cuenta de ejemplo.</footer>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<section class="juliaca" id="juliaca">
+  <div class="wrap">
+    <div class="rejilla">
+      <div>
+        <h2>Los precios del mercado, antes de salir de casa.</h2>
+        <p>Gastos lee cada día el boletín de precios de la Dirección Regional Agraria de Puno y lo compara con 9 tiendas online del Perú, con foto y enlace de cada producto. Escribes tu lista y te dice dónde comprar cada cosa, cuánto vas a gastar y si te alcanza.</p>
+        <p>Eliges los mercados que te quedan cerca y te arma la ruta más corta para recorrerlos.</p>
+      </div>
+      <div>
+        <ol class="ruta" aria-label="Ejemplo de ruta desde la Plaza de Armas">
+          <li><span>Mercado Central Santa Bárbara</span><small>mercado</small></li>
+          <li><span>Plaza Vea, Real Plaza</span><small>supermercado</small></li>
+          <li><span>Mercado Túpac Amaru</span><small>mercado</small></li>
+          <li><span>Mercado Manco Cápac</span><small>mercado</small></li>
+          <li><span>Mercado San José</span><small>mercado</small></li>
+          <li><span>Mercado Cerro Colorado</span><small>mercado</small></li>
+        </ol>
+        <div class="ruta-pie">Ruta sugerida desde la Plaza de Armas: 5.1 km en línea recta.</div>
+      </div>
+    </div>
+    <div class="tablero">
+      <div class="titulo"><b>Precios al por menor en Juliaca</b>, por kilo, boletín SISAP Puno del 23/11/2026</div>
+      <div class="marco">
+        <div class="cinta">
+          <ul><li><span>Papa canchán</span><b>S/ 4.25</b></li><li><span>Arroz extra</span><b>S/ 5.25</b></li><li><span>Pollo</span><b>S/ 12.50</b></li><li><span>Tomate</span><b>S/ 5.00</b></li><li><span>Cebolla roja</span><b>S/ 3.50</b></li><li><span>Azúcar blanca</span><b>S/ 5.00</b></li><li><span>Limón</span><b>S/ 6.00</b></li><li><span>Zanahoria</span><b>S/ 5.00</b></li><li><span>Carne de alpaca</span><b>S/ 17.00</b></li><li><span>Olluco</span><b>S/ 8.50</b></li><li><span>Haba verde</span><b>S/ 4.75</b></li><li><span>Manzana delicia</span><b>S/ 6.50</b></li></ul>
+          <ul aria-hidden="true"><li><span>Papa canchán</span><b>S/ 4.25</b></li><li><span>Arroz extra</span><b>S/ 5.25</b></li><li><span>Pollo</span><b>S/ 12.50</b></li><li><span>Tomate</span><b>S/ 5.00</b></li><li><span>Cebolla roja</span><b>S/ 3.50</b></li><li><span>Azúcar blanca</span><b>S/ 5.00</b></li><li><span>Limón</span><b>S/ 6.00</b></li><li><span>Zanahoria</span><b>S/ 5.00</b></li><li><span>Carne de alpaca</span><b>S/ 17.00</b></li><li><span>Olluco</span><b>S/ 8.50</b></li><li><span>Haba verde</span><b>S/ 4.75</b></li><li><span>Manzana delicia</span><b>S/ 6.50</b></li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clara" id="funciones">
+  <div class="wrap">
+    <div class="cabecera">
+      <h2>Todo lo que necesitas para llegar a fin de mes.</h2>
+      <p>Eliges un mes y todo se ajusta: lo que llevas gastado, lo que te queda por día y cómo vas frente al mes anterior.</p>
+    </div>
+    <ul class="funciones">
+      <li><h3>Registro rápido</h3><p>Escribe «taxi 12 ayer» o «almuerzo 18.50» y queda anotado con su fecha y categoría. Los pagos fijos, como el alquiler, se registran solos cada mes.</p></li>
+      <li><h3>Presupuestos</h3><p>Un límite por categoría y una barra que te avisa cuando te acercas. Si no sabes por dónde empezar, te propone montos según tu historial o la regla 50/30/20.</p></li>
+      <li><h3>Metas de ahorro</h3><p>Ponle nombre y fecha a lo que quieres lograr. Te dice cuánto apartar cada mes para llegar a tiempo.</p></li>
+      <li><h3>Compras inteligentes</h3><p>Compara tu lista en 11 supermercados online de Perú, Colombia, Argentina y México, frente a lo que te queda del presupuesto de comida.</p></li>
+      <li><h3>Estadísticas y asistente</h3><p>A dónde se va tu dinero, qué días gastas más y un diagnóstico con recomendaciones. Si agregas tu clave de Gemini, también puedes conversar sobre tus números.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="clara regla" id="regla">
+  <div class="wrap">
+    <div class="cabecera">
+      <h2>La regla 50/30/20, medida con tus números.</h2>
+      <p>Cada gasto se clasifica en necesidad o deseo. Al final del mes ves si tu ingreso se repartió de forma sana y qué ajustar si no.</p>
+    </div>
+    <div class="barra" role="img" aria-label="Barra dividida en 50, 30 y 20 por ciento"><i></i><i></i><i></i></div>
+    <div class="leyenda">
+      <div><b>50</b><strong>Necesidades</strong><span>Vivienda, alimentación, transporte, salud y educación.</span></div>
+      <div><b>30</b><strong>Deseos</strong><span>Salidas, ropa y gastos varios.</span></div>
+      <div><b>20</b><strong>Ahorro</strong><span>Lo que va a tus metas.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="clara" id="empezar">
+  <div class="wrap">
+    <div class="cabecera">
+      <h2>Empiezas en un minuto.</h2>
+      <p>Funciona en el navegador del celular o de la computadora. Tus datos se guardan en tu cuenta y los ves igual en los dos.</p>
+    </div>
+    <ol class="pasos">
+      <li><h3>Abre Gastos</h3><p><a data-app href="#empezar">Entra a la app</a> desde cualquier navegador. No hay nada que instalar.</p></li>
+      <li><h3>Crea tu cuenta</h3><p>Solo con tu correo y una contraseña. Es gratis.</p></li>
+      <li><h3>Carga datos de ejemplo</h3><p>Mira cómo se ve un mes completo y luego borra el ejemplo y registra lo tuyo.</p></li>
+    </ol>
+    <p class="aparte">¿Prefieres usarlo sin internet? Descarga la carpeta y haz doble clic en <code>iniciar.bat</code>: se instala lo necesario y tus datos quedan solo en tu computadora.</p>
+  </div>
+</section>
+
+<section class="clara privacidad" id="privacidad">
+  <div class="wrap rejilla">
+    <h2>Tus cuentas son solo tuyas.</h2>
+    <ul class="datos">
+      <li><strong>Cada persona ve solo lo suyo</strong><span>La base de datos impide que una cuenta lea o cambie los datos de otra. Las contraseñas las protege Supabase Auth.</span></li>
+      <li><strong>La IA es opcional</strong><span>Solo se envía un resumen a Gemini si agregas tu propia clave y lo pides.</span></li>
+      <li><strong>Te llevas tus datos</strong><span>Descarga una copia de todo desde Ajustes cuando quieras.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="wrap">
+    <div class="tejido" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <h2>Empieza este mes y compáralo con el siguiente.</h2>
+    <a class="btn lleno" data-app href="#empezar">Crear mi cuenta gratis</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Gastos, control de gastos. Hecho en Juliaca.</span>
+    <span>Precios de mercado: SISAP, Dirección Regional Agraria Puno.</span>
+  </div>
+</footer>
+
+<script>
+  // Dirección de la app publicada. Cámbiala aquí cuando esté en internet.
+  const APP = "";
+  if (APP) document.querySelectorAll("[data-app]").forEach(a => a.href = APP);
+
+  // La barra 50/30/20 se teje cuando aparece en pantalla.
+  const barra = document.querySelector(".barra");
+  new IntersectionObserver((vistos, obs) => {
+    if (vistos[0].isIntersecting) { barra.classList.add("visible"); obs.disconnect(); }
+  }, { threshold: .5 }).observe(barra);
+
+  // Barras del ejemplo: ancho según su valor (la primera se pasa del límite).
+  document.querySelector(".rubro .pista i").style.width = "100%";
+</script>
+</body>
+</html>

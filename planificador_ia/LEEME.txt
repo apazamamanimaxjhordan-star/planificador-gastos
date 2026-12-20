@@ -1,0 +1,101 @@
+PLANIFICADOR INTELIGENTE DE GASTOS CON IA
+=========================================
+
+EN INTERNET (recomendado)
+-------------------------
+La app funciona en la nube: entras con tu correo y contraseña desde cualquier celular o PC.
+Tus datos se guardan en Supabase y solo tu cuenta puede verlos.
+Codigo: https://github.com/SunShine-red12/planificador-gastos (privado)
+Publicacion: share.streamlit.io > Create app > repositorio planificador-gastos, rama main, archivo app.py.
+
+EN TU PC
+--------
+Doble clic en "iniciar.bat" (tambien pide iniciar sesion y usa los mismos datos de la nube).
+Sin internet: define la variable PLANIFICADOR_MODO=local y se usa el archivo finanzas.db.
+
+FORMA RAPIDA EN TU PC
+--------------------------
+Haz doble clic en "iniciar.bat". La primera vez:
+- Si no tienes Python, te ofrece instalarlo automaticamente.
+- Prepara un entorno propio (carpeta .venv) e instala lo necesario.
+Luego abre la app en tu navegador. Las siguientes veces arranca en segundos.
+Deja abierta la ventana negra mientras usas la app; ciérrala para salir.
+
+FORMA MANUAL
+------------
+Requisito: Python 3.10 o superior (https://www.python.org/downloads/), con "Add Python to PATH".
+   python -m pip install -r requirements.txt
+   python -m streamlit run app.py
+
+PRIMEROS PASOS
+--------------
+1. En "Ajustes" elige tu país y ciudad (define la moneda y las tiendas del comparador).
+2. Pulsa "Cargar datos de ejemplo" para probar con 3 meses de datos, o registra los tuyos.
+3. Elige el mes a analizar en "Periodo" (barra izquierda). Todas las secciones usan ese mes.
+
+SECCIONES
+---------
+Resumen
+- Inicio: cuánto puedes gastar por día, ritmo del mes, alertas, presupuestos, metas y próximos pagos fijos.
+- Estadísticas: distribución, gasto frente a presupuesto, días de mayor gasto y evolución mensual.
+
+Tu dinero
+- Movimientos: registro rápido en texto ("almuerzo 15 ayer"), formulario, historial editable
+  (editar, agregar, borrar, filtrar, exportar CSV) e importación de CSV de tu banco.
+- Presupuestos: límite mensual por categoría, cuánto te queda por día y sugerencias automáticas.
+- Metas: varias metas de ahorro con fecha límite, aporte mensual necesario y aportes/retiros.
+- Gastos fijos: alquiler, servicios, suscripciones o sueldo. Se registran solos cada mes.
+
+Inteligencia
+- Compras inteligentes: escribe tu lista y compara precios reales de los supermercados de tu país:
+    Perú: Plaza Vea, Wong, Metro, Makro    Colombia: Olímpica, Carulla
+    Argentina: Carrefour, Disco, Vea, Jumbo    México: Chedraui
+  Te dice el total por tienda, la canasta más barata, si te alcanza el presupuesto y qué cambiar.
+  Guarda un historial de precios. Con Gemini: búsqueda en internet para tu ciudad y lista sugerida.
+- Mercados de Juliaca: mapa con mercados (Manco Capac, Tupac Amaru, Santa Barbara, San Jose,
+  Cerro Colorado...) y Plaza Vea del Real Plaza. Elige puntos, mira la ruta mas corta, los precios
+  del dia del boletin SISAP Puno (mayorista y minorista por kilo) y compara tu lista con Plaza Vea online.
+- Asistente IA: diagnóstico sin internet, chat con IA que conoce tus números e informes.
+
+Cuenta
+- Ajustes: ubicación y moneda, API Key de Gemini, automatizaciones, copia de seguridad y borrado.
+
+IA GENERATIVA (OPCIONAL)
+------------------------
+Consigue una API Key gratuita en Google AI Studio y pégala en Ajustes. A Google solo se envía un
+resumen de tus totales y lo que preguntes. Al comparar precios, a las tiendas solo les llega el
+nombre del producto.
+
+Tus datos se guardan en el archivo "finanzas.db", dentro de esta misma carpeta.
+
+TIENDAS CERCA DE TI
+-------------------
+Pulsa «Usar mi ubicación» (o escribe tu dirección) y la app busca sola:
+  - las tiendas y mercados que tienes cerca, en un mapa;
+  - el precio de tu lista de compras en las cadenas cercanas (Plaza Vea, Wong,
+    Metro, Makro) y si tienen stock, más el precio del mercado en Juliaca/Puno.
+
+Sin configurar nada usa OpenStreetMap (gratis). Para usar Google Maps, que
+añade horarios («abierto ahora») y más tiendas:
+  1. En https://console.cloud.google.com crea una clave de API y habilita
+     «Places API (New)» y «Geocoding API» (Google pide una cuenta de facturación;
+     incluye un uso gratuito mensual).
+  2. Restringe la clave a esas dos APIs.
+  3. Ponla en .streamlit/secrets.toml (o en los Secrets de Streamlit Cloud):
+       GOOGLE_MAPS_API_KEY = "tu-clave"
+La clave queda en el servidor; nunca llega al navegador.
+
+NOVEDADES
+---------
+- Anotar en una línea desde Inicio: «menú 12 yape», «taxi 8 ayer». Con botón Deshacer.
+- Medio de pago en cada movimiento (efectivo, Yape, Plin, tarjeta de débito o crédito,
+  transferencia). Se detecta solo al escribir y se ve en Estadísticas, «¿Con qué pagas?».
+- Exportar a Excel desde Movimientos > Historial: hoja Resumen con fórmulas y hoja Movimientos.
+- La app guarda en memoria lo que ya leyó y solo vuelve a consultar cuando cambias algo:
+  responde más rápido en la versión en internet.
+- Si se corta internet o vence la sesión, muestra un aviso claro con un botón para reintentar.
+
+PRUEBAS
+-------
+  python -m pip install pytest
+  python -m pytest tests

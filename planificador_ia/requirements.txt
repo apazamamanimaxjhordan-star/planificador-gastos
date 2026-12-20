@@ -1,0 +1,9 @@
+streamlit>=1.50
+pandas
+altair>=5
+pydeck
+requests
+pdfplumber
+supabase>=2.10
+google-genai
+openpyxl
